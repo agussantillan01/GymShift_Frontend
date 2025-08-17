@@ -2,17 +2,17 @@ import "../../assets/styles/GenerarEvento/Step3DiasDescripcion.css";
 import React, { useState } from 'react';
 
 export default function Step3DiasDescripcion({ formData, handleChange }) {
-  const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const daysWeek = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
-  const [diasSeleccionados, setDiasSeleccionados] = useState(formData.dias || []);
+  const [daysSelects, setDaysSelect] = useState(formData.days || []);
   const [isDropdownOpen, setDropdownOpen] = useState(false);
 
-  const handleDiaClick = (dia) => {
-    const updatedDias = diasSeleccionados.includes(dia)
-      ? diasSeleccionados.filter(d => d !== dia)
-      : [...diasSeleccionados, dia];
+  const handleDiaClick = (day) => {
+    const updateDays = daysSelects.includes(day)
+      ? daysSelects.filter(d => d !== day)
+      : [...daysSelects, day];
 
-    setDiasSeleccionados(updatedDias);
+    setDaysSelect(updateDays);
 
     handleChange({
       target: {
@@ -39,13 +39,13 @@ export default function Step3DiasDescripcion({ formData, handleChange }) {
 
           {isDropdownOpen && (
             <div className="dias-list">
-              {diasSemana.map((dia) => (
+              {daysWeek.map((day) => (
                 <div
-                  key={dia}
-                  className={`dias-item ${diasSeleccionados.includes(dia) ? 'selected' : ''}`}
+                  key={day}
+                  className={`dias-item ${daysWeek.includes(day) ? 'selected' : ''}`}
                   onClick={() => handleDiaClick(dia)}
                 >
-                  {dia}
+                  {day}
                 </div>
               ))}
             </div>
@@ -53,12 +53,12 @@ export default function Step3DiasDescripcion({ formData, handleChange }) {
         </div>
       </label>
 
-      <div className="descip">
+      <div className="desciption">
         <label>Descripción</label>
         <textarea
-          name="descripcion"
+          name="description"
           placeholder="Descripción del evento"
-          value={formData.descripcion}
+          value={formData.description}
           onChange={handleChange}
           className="descripcion-input"
         />

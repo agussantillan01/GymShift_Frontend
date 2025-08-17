@@ -154,8 +154,6 @@ const UsuarioEdit = () => {
               <option value="alumno">Alumno</option>
             </select>
           </div>
-
-
           {usuario.tipoUsuario === "coach" && (
           <div className="form-group">
             <label className="form-label">Actividades:</label>

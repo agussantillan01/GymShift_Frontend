@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Step1Modalidad from "../components/GenerarEvento/Step1Modalidad"; 
+import Step1Modality from "../components/GenerarEvento/Step1Modality"; 
 import Step2FechasHorarios from "../components/GenerarEvento/Step2FechasHorarios";
 import Step3DiasDescripcion from "../components/GenerarEvento/Step3DiasDescripcion";
 import Step4CupoValor from "../components/GenerarEvento/Step4CupoValor";
@@ -9,15 +9,16 @@ import {GenerarEvento as generarEventoAPI } from "../api/EventosService";
 export default function GenerarEvento() {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
-    modalidad: '',
-    fechaInicio: '',
-    fechaFin: '',
-    horario: '',
-    duracion: '',
-    dias: [],
-    descripcion: '',
-    cupoMaximo: '',
-    valor: ''
+    modality: '',
+    activity:'',
+    dateFrom: '',
+    dateTo: '',
+    hour: '',
+    duration: '',
+    days: [],
+    description: '',
+    amountMax: '',
+    price: ''
   });
 
   const handleChange = (e) => {
@@ -43,7 +44,7 @@ export default function GenerarEvento() {
   const renderSteps = () => {
      return (
        <>
-         <Step1Modalidad formData={formData} handleChange={handleChange} />
+         <Step1Modality formData={formData} handleChange={handleChange} />
          <Step2FechasHorarios formData={formData} handleChange={handleChange} />
          <Step3DiasDescripcion formData={formData} handleChange={handleChange} />
          <Step4CupoValor formData={formData} handleChange={handleChange} />
@@ -52,7 +53,6 @@ export default function GenerarEvento() {
   };
 
   const handleSubmit = async () => {
-
     try {
       const response = await generarEventoAPI(formData);
       alert("Evento generado correctamente.");

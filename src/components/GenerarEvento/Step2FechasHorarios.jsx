@@ -11,8 +11,8 @@ export default function Step2FechasHorarios({ formData, handleChange }) {
           Inicio:
           <input
             type="date"
-            name="fechaInicio"
-            value={formData.fechaInicio}
+            name="dateFrom"
+            value={formData.dateFrom}
             onChange={handleChange}
             className="form-input"
           />
@@ -22,8 +22,8 @@ export default function Step2FechasHorarios({ formData, handleChange }) {
           Fin:
           <input
             type="date"
-            name="fechaFin"
-            value={formData.fechaFin}
+            name="dateTo"
+            value={formData.dateTo}
             onChange={handleChange}
             className="form-input"
           />
@@ -34,8 +34,8 @@ export default function Step2FechasHorarios({ formData, handleChange }) {
         <label className="form-label">
           Hora:
           <select
-            name="horario"
-            value={formData.horario}
+            name="hour"
+            value={formData.hour}
             onChange={handleChange}
             className="form-input"
           >
@@ -56,9 +56,9 @@ export default function Step2FechasHorarios({ formData, handleChange }) {
           Duración:
           <input
             type="number"
-            name="duracion"
+            name="duration"
             placeholder="Minutos"
-            value={formData.duracion}
+            value={formData.duration}
             onChange={handleChange}
             className="form-input"
           />

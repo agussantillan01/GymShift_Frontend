@@ -1,45 +1,53 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from "react";
 import "../../assets/styles/GenerarEvento/Step1Modalidad.css";
 import { GetDeportesXusuario } from "../../api/TipoEventoService";
 import { GetModalidades } from "../../api/ModalidadesService";
 
-const Step1Modalidad = ({ formData, handleChange }) => { 
-  const [tiposEventos, setTiposEventos] = useState([]);
-  const [tipoModalidad, setTipoModalidad] = useState([]);
-  const [fieldComplete, setFieldComplete] = useState([false]);
-  const fetchTiposEventos = useCallback(async () => {
+const Step1Modality = ({ formData, handleChange }) => {
+  const [activities, setActivities] = useState([]);
+  const [modalities, setModality] = useState([]);
+
+  const fetchActivities = useCallback(async () => {
     try {
       const data = await GetDeportesXusuario();
-      setTiposEventos(Array.isArray(data) ? data : []);
+      setActivities(Array.isArray(data) ? data : []);
+
     } catch (error) {
       console.error("Error al obtener los tipos de eventos:", error);
     }
   }, []);
 
-  const fetchTiposModalidad = useCallback(async () => {
+  const fetchModality = useCallback(async () => {
     try {
       const data = await GetModalidades();
-      setTipoModalidad(Array.isArray(data) ? data : []); 
+      setModality(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Error al obtener los tipos de modalidades:", error);
     }
   }, []);
 
   useEffect(() => {
-    fetchTiposEventos();
-    fetchTiposModalidad();
-  }, [fetchTiposEventos, fetchTiposModalidad]);
+    fetchActivities();
+    fetchModality();
+  }, [fetchActivities, fetchModality]);
+
+  useEffect(() => {
+  }, [formData.activity]);
 
   return (
     <div className="step step1-modalidad">
       <div className="custom-select">
         <h3>Paso 1: Selecciona la modalidad y la actividad</h3>
         <label className="title-lbl">Modalidad: </label>
-        <select name="modalidad" value={formData.modalidad} onChange={handleChange}>
+        <select
+          name="modality"
+          value={formData.modality}
+          onChange={handleChange}
+        >
           <option value="">Selecciona una modalidad</option>
-          {tipoModalidad.map((modalidad) => (
-            <option key={modalidad.id} value={modalidad.id}>
-              {modalidad.modalidad} 
+          {modalities.map((modality) => (
+            <option key={modality.id} value={modality.id}>
+              {modality.modality}
             </option>
           ))}
         </select>
@@ -47,11 +55,15 @@ const Step1Modalidad = ({ formData, handleChange }) => {
 
       <div className="custom-select">
         <label className="title-lbl">Actividad: </label>
-        <select name="actividad" value={formData.actividad} onChange={handleChange}>
+        <select
+          name="activity"
+          value={formData.activity}
+          onChange={handleChange}
+        >
           <option value="">Selecciona una actividad</option>
-          {tiposEventos.map((evento) => (
-            <option key={evento.id} value={evento.id}>
-              {evento.nombre}
+          {activities.map((activity) => (
+            <option key={activity.id} value={activity.id}>
+              {activity.activity}
             </option>
           ))}
         </select>
@@ -60,4 +72,4 @@ const Step1Modalidad = ({ formData, handleChange }) => {
   );
 };
 
-export default Step1Modalidad;
+export default Step1Modality;

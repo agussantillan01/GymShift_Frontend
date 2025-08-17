@@ -5,8 +5,8 @@ export default function Step4CupoValor({ formData, handleChange }) {
     <div className="step">
       <h3>Paso 4: Cupo y valor</h3>
       <div>
-      <input type="number" name="cupoMaximo" placeholder="Cupo máximo" value={formData.cupoMaximo} onChange={handleChange} />
-      <input type="number" name="valor" placeholder="Valor" value={formData.valor} onChange={handleChange} />
+      <input type="number" name="amountMax" placeholder="Cupo máximo" value={formData.amountMax} onChange={handleChange} />
+      <input type="number" name="price" placeholder="Valor" value={formData.price} onChange={handleChange} />
       </div>
 
     </div>
