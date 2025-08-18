@@ -1,7 +1,7 @@
 import { GetUsuario } from "../api/UserService";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { GetTiposEventos } from "../api/TipoEventoService"; 
+import { GetActivities } from "../api/TipoEventoService"; 
 import { Update } from "../api/UserService";
 import "../assets/styles/UsuarioEdit.css";
 const UsuarioEdit = () => {
@@ -21,7 +21,7 @@ const UsuarioEdit = () => {
 
   const fetchTiposEventos = async () => {
     try {
-      const data = await GetTiposEventos();
+      const data = await GetActivities();
       setTiposEventos(data || []);
     } catch (error) {
       console.error("Error al obtener actividades:", error);

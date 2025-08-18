@@ -1,7 +1,7 @@
 import apiClient from "./apiClient"; 
 const API_URL = "/GetUsuarios";
 
-export const getUsuarios = async (pageNumber = 1, pageSize = 10, filter = "") => {
+export const getUsers = async (pageNumber = 1, pageSize = 10, filter = "") => {
     try {
         const token = localStorage.getItem("token");
         if (!token) {

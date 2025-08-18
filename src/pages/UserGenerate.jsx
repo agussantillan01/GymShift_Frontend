@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import { GetTiposEventos } from "../api/TipoEventoService";
+import { GetActivities } from "../api/TipoEventoService";
 import { RegiserAsync } from "../api/AuthService";
 import "../assets/styles/UserGenerate.css";
 
@@ -8,22 +8,22 @@ const UserGenerate = () => {
   const { user } = useAuth();
   const rolUsuarioLogueado = user?.role[0];
 
-  const [nombre, setNombre] = useState("");
-  const [apellido, setApellido] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [tipoUsuario, setTipoUsuario] = useState("");
 
-  const [tiposEventos, setTiposEventos] = useState([]);
-  const [eventosSeleccionados, setEventosSeleccionados] = useState([]);
+  const [Classes, setClassses] = useState([]);
+  const [activitiesSelected, setActivitiesSelected] = useState([]);
   const [mostrarDesplegable, setMostrarDesplegable] = useState(false);
 
-  const fetchTiposEventos = async () => {
+  const fetchClasses = async () => {
     try {
-      const data = await GetTiposEventos();
-      setTiposEventos(Array.isArray(data) ? data : []);
+      const data = await GetActivities();
+      setClassses(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Error al obtener los tipos de eventos:", error);
-      setTiposEventos([]);
+      setClassses([]);
     }
   };
 
@@ -32,36 +32,40 @@ const UserGenerate = () => {
       (rolUsuarioLogueado === "ADMIN" && tipoUsuario === "Coach") ||
       rolUsuarioLogueado === "RECEPCIONISTA"
     ) {
-      fetchTiposEventos();
+      fetchClasses();
+      if(rolUsuarioLogueado === "RECEPCIONISTA"){ 
+        setTipoUsuario("COACH");
+      }
     } else {
-      setTiposEventos([]);
+      setClassses([]);
     }
   }, [tipoUsuario, rolUsuarioLogueado]);
+  
 
-  const handleSeleccionarActividad = (evento) => {
-    if (!eventosSeleccionados.some((e) => e.id === evento.id)) {
-      setEventosSeleccionados([...eventosSeleccionados, evento]);
+  const handleSelectActivity = (activity) => {
+    if (!activitiesSelected.some((e) => e.id === activity.id)) {
+      setActivitiesSelected([...activitiesSelected, activity]);
     }
     setMostrarDesplegable(false);
   };
 
-  const handleEliminarActividad = (eventoId) => {
-    setEventosSeleccionados(eventosSeleccionados.filter((e) => e.id !== eventoId));
+  const handleEliminarActividad = (activityId) => {
+    setActivitiesSelected(activitiesSelected.filter((e) => e.id !== activityId));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setNombre("");
-    setApellido("");
+    setFirstName("");
+    setLastName("");
     setEmail("");
     setTipoUsuario("");
-    setEventosSeleccionados([]);
+    setActivitiesSelected([]);
   };
 
   const handleBtnCreate = async () => {
-    let evSelec = eventosSeleccionados.map((evento) => evento.nombre);
+    let evSelec = activitiesSelected.map((activity) => activity.activity);
 
-    const data = await RegiserAsync(nombre, apellido, email, tipoUsuario, eventosSeleccionados);
+    const data = await RegiserAsync(firstName, lastName, email, tipoUsuario, activitiesSelected);
   };
 
   return (
@@ -75,23 +79,23 @@ const UserGenerate = () => {
             </label>
             <input
               type="text"
-              id="nombre"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
+              id="firstName"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
               className="form-input"
               required
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="apellido" className="form-label">
+            <label htmlFor="lastName" className="form-label">
               Apellido:
             </label>
             <input
               type="text"
-              id="apellido"
-              value={apellido}
-              onChange={(e) => setApellido(e.target.value)}
+              id="lastName"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
               className="form-input"
               required
             />
@@ -150,18 +154,18 @@ const UserGenerate = () => {
                   >
                     Seleccionar actividades
                   </button>
-                  {mostrarDesplegable && tiposEventos.length === 0 ? (
+                  {mostrarDesplegable && Classes.length === 0 ? (
                     <p>No se han encontrado actividades.</p>
                   ) : (
                     mostrarDesplegable && (
                       <div className="desplegable-lista">
-                        {tiposEventos.map((evento) => (
+                        {Classes.map((activity) => (
                           <div
-                            key={evento.id}
+                            key={activity.id}
                             className="desplegable-item"
-                            onClick={() => handleSeleccionarActividad(evento)}
+                            onClick={() => handleSelectActivity(activity)}
                           >
-                            {evento.nombre}
+                            {activity.activity}
                           </div>
                         ))}
                       </div>
@@ -170,13 +174,13 @@ const UserGenerate = () => {
                 </div>
 
                 <div className="tarjetas-container">
-                  {eventosSeleccionados.map((evento) => (
-                    <div key={evento.id} className="tarjeta-actividad">
-                      <span>{evento.nombre}</span>
+                  {activitiesSelected.map((activity) => (
+                    <div key={activity.id} className="tarjeta-actividad">
+                      <span>{activity.activity}</span>
                       <button
                         type="button"
                         className="eliminar-button"
-                        onClick={() => handleEliminarActividad(evento.id)}
+                        onClick={() => handleEliminarActividad(activity.id)}
                       >
                         ×
                       </button>

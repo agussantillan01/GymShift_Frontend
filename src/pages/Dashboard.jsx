@@ -66,7 +66,7 @@ const Dashboard = () => {
         <>
           <div className="button-container">
             <Link to="/GenerarEvento">
-              <button className="crear-evento">➕ Crear Evento</button>
+              <button className="crear-evento">➕ Nueva clase</button>
             </Link>
           </div>
           <div>

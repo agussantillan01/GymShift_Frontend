@@ -1,7 +1,7 @@
 import apiClient from "./apiClient";  
 const API_URL = "/GetTiposEventos";
 
-export const GetTiposEventos = async() =>{ 
+export const GetActivities= async() =>{ 
     try {
         const token = localStorage.getItem("token");
         if (!token) {

@@ -8,7 +8,7 @@ const Layout = ({ children, title }) => {
       <aside className="sidebar">
         <h1 className="sidebar-title">GymShift 💪🏽</h1> 
         <nav className="sidebar-nav">
-          <Link to="/Dashboard" className="nav-link">Eventos</Link>
+          <Link to="/Dashboard" className="nav-link">Clases</Link>
           <Link to="/Usuarios" className="nav-link">Usuarios</Link>
           <Link to="/Somos" className="nav-link">¿Quienes Somos?</Link>
         </nav>
